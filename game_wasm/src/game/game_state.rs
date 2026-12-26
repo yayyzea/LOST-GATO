@@ -1,7 +1,12 @@
 use crate::math::{
-    t04_spl_nonhomogen::T04Output, t05_spl_homogen::T05Output,
-    t09_kombinasi_linear::T09Output, t10_subruang::T10Output,
-    t12_gram_schmidt::T12Output, types::Vector2,
+    t04_spl_nonhomogen::T04Output,
+    t05_spl_homogen::T05Output,
+    t09_kombinasi_linear::T09Output,
+    t10_subruang::T10Output,
+    t11_basis_rank::T11Output,
+    t12_gram_schmidt::T12Output,
+    t14_eigen::T14Output,
+    types::Vector2,
 };
 
 #[derive(Clone, Default)]
@@ -12,5 +17,7 @@ pub struct GameState {
     pub homogeneous_result: Option<T05Output>,
     pub combination_result: Option<T09Output>,
     pub movement_space_result: Option<T10Output>,
+    pub basis_result: Option<T11Output>,
     pub orthonormal_basis: Option<T12Output>,
+    pub eigen_result: Option<T14Output>,
 }
