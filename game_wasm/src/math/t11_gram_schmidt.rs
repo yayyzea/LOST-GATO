@@ -2,10 +2,10 @@ use super::{errors::MathError, p2_rref::{check, EPS}, types::*};
 use crate::game::game_state::GameState;
 
 #[derive(Debug, Clone)]
-pub struct T12Input { pub vectors: Vec<Vec<f32>> }
+pub struct T11Input { pub vectors: Vec<Vec<f32>> }
 
 #[derive(Debug, Clone)]
-pub struct T12Output {
+pub struct T11Output {
     pub q_basis: Vec<Vec<f32>>,
     pub qtq: Matrix,
     pub skipped_indices: Vec<usize>,
@@ -15,8 +15,8 @@ fn dot(a: &[f32], b: &[f32]) -> f32 {
     a.iter().zip(b).map(|(x, y)| x * y).sum()
 }
 
-pub fn orthonormalize(state: &GameState, input: &T12Input)
-    -> Result<(T12Output, GameState), MathError>
+pub fn orthonormalize(state: &GameState, input: &T11Input)
+    -> Result<(T11Output, GameState), MathError>
 {
     check(&input.vectors)?;
     let mut q: Vec<Vec<f32>> = Vec::new();
@@ -37,7 +37,7 @@ pub fn orthonormalize(state: &GameState, input: &T12Input)
     if q.is_empty() { return Err(MathError::ZeroVector); }
 
     let data = q.iter().map(|a| q.iter().map(|b| dot(a, b)).collect()).collect();
-    let out = T12Output { q_basis: q, qtq: Matrix { data }, skipped_indices: skipped };
+    let out = T11Output { q_basis: q, qtq: Matrix { data }, skipped_indices: skipped };
     let mut next = state.clone();
     next.orthonormal_basis = Some(out.clone());
     Ok((out, next))

@@ -1,7 +1,7 @@
 use super::*;
 
-fn run(rows: [[f32; 2]; 2]) -> Result<T14Output, MathError> {
-    analyze_eigen(&GameState::default(), &T14Input { matrix: M2 { data: rows } }).map(|(o, _)| o)
+fn run(rows: [[f32; 2]; 2]) -> Result<T13Output, MathError> {
+    analyze_eigen(&GameState::default(), &T13Input { matrix: M2 { data: rows } }).map(|(o, _)| o)
 }
 
 fn close(a: f32, b: f32) -> bool {
@@ -101,7 +101,7 @@ fn eigenvalue_sum_is_the_trace_and_product_is_the_determinant() {
 fn result_is_stored_in_a_new_state_and_the_old_state_is_untouched() {
     let mut state = GameState::default();
     state.movement_speed = 2.0;
-    let input = T14Input { matrix: M2 { data: [[2.0, 0.0], [0.0, 3.0]] } };
+    let input = T13Input { matrix: M2 { data: [[2.0, 0.0], [0.0, 3.0]] } };
     let (out, next) = analyze_eigen(&state, &input).unwrap();
     assert!(state.eigen_result.is_none());
     assert_eq!(next.eigen_result.as_ref().unwrap().eigenvalues, out.eigenvalues);
@@ -111,7 +111,7 @@ fn result_is_stored_in_a_new_state_and_the_old_state_is_untouched() {
 #[test]
 fn a_failed_call_leaves_no_trace() {
     let state = GameState::default();
-    let input = T14Input { matrix: M2 { data: [[0.0, -1.0], [1.0, 0.0]] } };
+    let input = T13Input { matrix: M2 { data: [[0.0, -1.0], [1.0, 0.0]] } };
     assert!(analyze_eigen(&state, &input).is_err());
     assert!(state.eigen_result.is_none());
 }

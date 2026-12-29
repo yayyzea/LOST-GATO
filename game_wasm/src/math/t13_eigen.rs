@@ -2,12 +2,12 @@ use super::{errors::MathError, types::*};
 use crate::game::game_state::GameState;
 
 #[derive(Debug, Clone)]
-pub struct T14Input {
+pub struct T13Input {
     pub matrix: M2,
 }
 
 #[derive(Debug, Clone)]
-pub struct T14Output {
+pub struct T13Output {
     /// Nilai eigen real yang berbeda, terurut naik.
     pub eigenvalues: Vec<f32>,
     /// eigenspaces[i] = basis ruang eigen untuk eigenvalues[i] (vektor satuan).
@@ -41,8 +41,8 @@ fn eigenspace_basis(a: [[f64; 2]; 2], lambda: f64) -> Vec<[f64; 2]> {
 
 pub fn analyze_eigen(
     state: &GameState,
-    input: &T14Input,
-) -> Result<(T14Output, GameState), MathError> {
+    input: &T13Input,
+) -> Result<(T13Output, GameState), MathError> {
     if input.matrix.data.iter().flatten().any(|x| !x.is_finite()) {
         return Err(MathError::NonFiniteValue);
     }
@@ -88,7 +88,7 @@ pub fn analyze_eigen(
         residuals.push(residual as f32);
     }
 
-    let output = T14Output { eigenvalues, eigenspaces, residuals };
+    let output = T13Output { eigenvalues, eigenspaces, residuals };
     let mut next = state.clone();
     next.eigen_result = Some(output.clone());
     Ok((output, next))

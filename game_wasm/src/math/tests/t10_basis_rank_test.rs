@@ -1,7 +1,7 @@
 use super::*;
 
-fn run(vectors: Vec<Vec<f32>>) -> Result<T11Output, MathError> {
-    analyze_basis(&GameState::default(), &T11Input { vectors }).map(|(out, _)| out)
+fn run(vectors: Vec<Vec<f32>>) -> Result<T10Output, MathError> {
+    analyze_basis(&GameState::default(), &T10Input { vectors }).map(|(out, _)| out)
 }
 
 #[test]
@@ -97,7 +97,7 @@ fn invalid_input_is_rejected_with_the_right_error() {
 fn result_is_stored_in_a_new_state_and_the_old_state_is_untouched() {
     let mut state = GameState::default();
     state.movement_speed = 7.5;
-    let input = T11Input { vectors: vec![vec![1.0, 0.0], vec![0.0, 1.0]] };
+    let input = T10Input { vectors: vec![vec![1.0, 0.0], vec![0.0, 1.0]] };
     let (out, next) = analyze_basis(&state, &input).unwrap();
     assert!(state.basis_result.is_none());
     assert_eq!(next.basis_result.as_ref().unwrap().rank, out.rank);
@@ -107,6 +107,6 @@ fn result_is_stored_in_a_new_state_and_the_old_state_is_untouched() {
 #[test]
 fn a_failed_call_leaves_no_trace() {
     let state = GameState::default();
-    assert!(analyze_basis(&state, &T11Input { vectors: vec![] }).is_err());
+    assert!(analyze_basis(&state, &T10Input { vectors: vec![] }).is_err());
     assert!(state.basis_result.is_none());
 }

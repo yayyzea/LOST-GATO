@@ -4,12 +4,12 @@ use crate::game::game_state::GameState;
 /// `vectors` diperlakukan sebagai kolom-kolom sebuah matriks (m x n):
 /// n vektor, masing-masing berukuran m.
 #[derive(Debug, Clone)]
-pub struct T11Input {
+pub struct T10Input {
     pub vectors: Vec<Vec<f32>>,
 }
 
 #[derive(Debug, Clone)]
-pub struct T11Output {
+pub struct T10Output {
     /// Benar jika semua vektor bebas linear (rank = banyak vektor).
     pub is_independent: bool,
     /// Basis untuk span: himpunan bagian maksimal yang bebas linear (urutan asli).
@@ -23,8 +23,8 @@ pub struct T11Output {
 
 pub fn analyze_basis(
     state: &GameState,
-    input: &T11Input,
-) -> Result<(T11Output, GameState), MathError> {
+    input: &T10Input,
+) -> Result<(T10Output, GameState), MathError> {
     let n = input.vectors.len();
     if n == 0 {
         return Err(MathError::EmptyInput);
@@ -72,7 +72,7 @@ pub fn analyze_basis(
     }
 
     let rank = pivot_cols.len();
-    let output = T11Output {
+    let output = T10Output {
         is_independent: rank == n,
         basis: pivot_cols.iter().map(|&j| input.vectors[j].clone()).collect(),
         dimension: rank,
