@@ -2,7 +2,7 @@
 //! Nilai ambang/dorongan angin, arus, dan wet_speed di sini hanya CONTOH.
 
 use super::{t02_determinan_cramer::movement_contributions, errors::MathError, t06_studi_kasus::*,
-    t13_transformasi_linear::*, types::*, t07_vektor as vektor};
+    t12_transformasi_linear::*, types::*, t07_vektor as vektor};
 use crate::game::{environment::*, game_state::GameState};
 
 const WIND: WindConfig = WindConfig { thresholds: [50.0, 70.0, 90.0], push: [16.0, 32.0, 48.0] };

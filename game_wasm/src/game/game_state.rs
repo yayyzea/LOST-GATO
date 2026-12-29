@@ -1,11 +1,11 @@
 use crate::math::{
     t04_spl_nonhomogen::T04Output,
     t05_spl_homogen::T05Output,
-    t09_kombinasi_linear::T09Output,
-    t10_subruang::T10Output,
-    t11_basis_rank::T11Output,
-    t12_gram_schmidt::T12Output,
-    t14_eigen::T14Output,
+    t08_kombinasi_linear::T09Output,
+    t09_subruang::T10Output,
+    t10_basis_rank::T11Output,
+    t11_gram_schmidt::T12Output,
+    t13_eigen::T14Output,
     types::Vector2,
 };
 

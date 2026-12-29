@@ -1,7 +1,7 @@
 //! Menggabungkan fungsi T01, T07, dan T13 untuk gerak Gato di lingkungannya.
 //! Semua nilai (kecepatan, ambang angin) diberikan pemanggil.
 
-use crate::math::{errors::MathError, t01_pengantar as matriks, t13_transformasi_linear as linear, types::*, t07_vektor as vektor};
+use crate::math::{errors::MathError, t01_pengantar as matriks, t12_transformasi_linear as linear, types::*, t07_vektor as vektor};
 
 /// Durasi efek basah setelah keluar dari air (keputusan tim).
 pub const WET_DURATION: f32 = 2.0;
