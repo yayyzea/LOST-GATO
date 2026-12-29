@@ -1,1 +1,73 @@
-/game_wasm/target
+# Build artifacts
+target/
+**/target/
+
+# Rust generated files
+*.rs.bk
+*.pdb
+
+# Cargo temporary files
+.cargo/.package-cache
+.cargo/.global-cache
+
+# Generated WASM binaries
+*.wasm
+*.wat
+
+# Generated JavaScript bindings
+*_bg.js
+*_bg.wasm
+*.js.map
+
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+venv/
+.venv/
+env/
+ENV/
+
+# Python testing and coverage
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# IDE / EDITORS
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Windows
+Thumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Linux
+*~
+
+# TEMPORARY FILES
+*.tmp
+*.temp
+*.bak
+*.old
+*.orig
+
+# ENVIRONMENT / SECRETS
+.env
+.env.*
+!.env.example
+
+# Generated Rust documentation
+**/target/doc/
+
