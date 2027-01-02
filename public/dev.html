@@ -1,0 +1,28 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>LOST GATO dev</title>
+<button id="start">Start</button>
+<pre id="info"></pre>
+<canvas id="c" width="960" height="540" style="border:1px solid"></canvas>
+<script type="module">
+  import { createGameView } from './js/game_view.js';
+  import { MockHandle } from './js/mock_handle.js';
+  import { checkView } from './js/view_check.js';
+
+  const handle = new MockHandle();
+  const view = createGameView({
+    canvas: document.getElementById('c'),
+    handle,
+    onEvent: (name, data) => console.log(name, data),
+  });
+  const start = document.getElementById('start');
+  start.onclick = () => { view.begin(); start.blur(); };
+
+  setInterval(() => {
+    const s = JSON.parse(handle.snapshot());
+    document.getElementById('info').textContent =
+      `${s.status} | x=${s.player.x.toFixed(0)} y=${s.player.y.toFixed(0)} | ${s.remaining_seconds.toFixed(0)} s`;
+  }, 200);
+
+  checkView().then((f) => console.log('view check:', f.length ? f : 'PASS'));
+</script>
