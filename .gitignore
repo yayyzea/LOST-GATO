@@ -71,3 +71,7 @@ $RECYCLE.BIN/
 # Generated Rust documentation
 **/target/doc/
 
+
+# Lost Gato server
+/server/target/
+/server/lost_gato.db*
